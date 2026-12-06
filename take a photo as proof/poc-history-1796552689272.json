@@ -1,0 +1,244 @@
+[
+  {
+    "capturedAt": "2026-12-06T09:56:20.953Z",
+    "action": "topology",
+    "method": "GET",
+    "path": "/topology",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "topology": {
+        "brokers": [
+          {
+            "nodeId": 0,
+            "host": "172.20.0.3",
+            "port": 26501,
+            "partitions": [
+              {
+                "partitionId": 1,
+                "role": "leader",
+                "health": "healthy"
+              }
+            ],
+            "version": "8.8.47"
+          }
+        ],
+        "clusterSize": 1,
+        "partitionsCount": 1,
+        "replicationFactor": 1,
+        "gatewayVersion": "8.8.47",
+        "lastCompletedChangeId": "-1"
+      },
+      "expectedVersion": "8.8.47",
+      "versionMatches": true,
+      "demoUser": "demo"
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T09:58:34.688Z",
+    "action": "deploy",
+    "method": "POST",
+    "path": "/deploy",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "tenantId": "<default>",
+      "deploymentKey": "2251799813756624",
+      "deployments": [
+        {
+          "processDefinition": {
+            "processDefinitionId": "s1_st_24_human_task_poc",
+            "processDefinitionVersion": 1,
+            "resourceName": "human_task_poc.bpmn",
+            "tenantId": "<default>",
+            "processDefinitionKey": "2251799813741070"
+          }
+        },
+        {
+          "form": {
+            "formId": "s1_st_24_review_sample_form",
+            "version": 1,
+            "resourceName": "review_sample.form",
+            "tenantId": "<default>",
+            "formKey": "2251799813741071"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T09:59:51.172Z",
+    "action": "start",
+    "method": "POST",
+    "path": "/instances",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "processDefinitionId": "s1_st_24_human_task_poc",
+      "processDefinitionVersion": 1,
+      "tenantId": "<default>",
+      "variables": {},
+      "processDefinitionKey": "2251799813741070",
+      "processInstanceKey": "2251799813756806",
+      "tags": []
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T10:01:38.581Z",
+    "action": "instance",
+    "method": "GET",
+    "path": "/instances/2251799813756806",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "processDefinitionId": "s1_st_24_human_task_poc",
+      "processDefinitionName": "S1-ST-24 Human Task POC",
+      "processDefinitionVersion": 1,
+      "startDate": "2026-12-06T09:59:50.975Z",
+      "state": "ACTIVE",
+      "hasIncident": false,
+      "tenantId": "<default>",
+      "processInstanceKey": "2251799813756806",
+      "processDefinitionKey": "2251799813741070"
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T10:09:01.746Z",
+    "action": "tasks",
+    "method": "GET",
+    "path": "/instances/2251799813756806/tasks",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "items": [
+        {
+          "name": "Review Sample Exception",
+          "state": "CREATED",
+          "elementId": "ReviewSampleException",
+          "processDefinitionId": "s1_st_24_human_task_poc",
+          "creationDate": "2026-12-06T09:59:50.975Z",
+          "tenantId": "<default>",
+          "processDefinitionVersion": 1,
+          "customHeaders": {},
+          "priority": 50,
+          "userTaskKey": "2251799813756815",
+          "elementInstanceKey": "2251799813756814",
+          "processName": "S1-ST-24 Human Task POC",
+          "processDefinitionKey": "2251799813741070",
+          "processInstanceKey": "2251799813756806",
+          "formKey": "2251799813741071"
+        }
+      ],
+      "page": {
+        "totalItems": 1,
+        "hasMoreTotalItems": false,
+        "startCursor": "WzIyNTE3OTk4MTM3NTY4MTVd",
+        "endCursor": "WzIyNTE3OTk4MTM3NTY4MTVd"
+      }
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T10:10:59.933Z",
+    "action": "variables",
+    "method": "GET",
+    "path": "/instances/2251799813756806/variables",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "items": [
+        {
+          "value": "\"\"",
+          "isTruncated": false,
+          "name": "reviewNote",
+          "tenantId": "<default>",
+          "variableKey": "2251799813756807",
+          "scopeKey": "2251799813756806",
+          "processInstanceKey": "2251799813756806"
+        },
+        {
+          "value": "true",
+          "isTruncated": false,
+          "name": "synthetic",
+          "tenantId": "<default>",
+          "variableKey": "2251799813756808",
+          "scopeKey": "2251799813756806",
+          "processInstanceKey": "2251799813756806"
+        },
+        {
+          "value": "false",
+          "isTruncated": false,
+          "name": "reviewCompleted",
+          "tenantId": "<default>",
+          "variableKey": "2251799813756809",
+          "scopeKey": "2251799813756806",
+          "processInstanceKey": "2251799813756806"
+        },
+        {
+          "value": "\"EX-POC-3c2366f9\"",
+          "isTruncated": false,
+          "name": "exceptionId",
+          "tenantId": "<default>",
+          "variableKey": "2251799813756810",
+          "scopeKey": "2251799813756806",
+          "processInstanceKey": "2251799813756806"
+        }
+      ],
+      "page": {
+        "totalItems": 4,
+        "hasMoreTotalItems": false,
+        "startCursor": "WzIyNTE3OTk4MTM3NTY4MDdd",
+        "endCursor": "WzIyNTE3OTk4MTM3NTY4MTBd"
+      }
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T10:12:37.827Z",
+    "action": "task",
+    "method": "GET",
+    "path": "/tasks/2251799813756815",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "name": "Review Sample Exception",
+      "state": "CREATED",
+      "elementId": "ReviewSampleException",
+      "processDefinitionId": "s1_st_24_human_task_poc",
+      "creationDate": "2026-12-06T09:59:50.975Z",
+      "tenantId": "<default>",
+      "processDefinitionVersion": 1,
+      "customHeaders": {},
+      "priority": 50,
+      "userTaskKey": "2251799813756815",
+      "elementInstanceKey": "2251799813756814",
+      "processName": "S1-ST-24 Human Task POC",
+      "processDefinitionKey": "2251799813741070",
+      "processInstanceKey": "2251799813756806",
+      "formKey": "2251799813741071"
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T10:17:17.129Z",
+    "action": "claim",
+    "method": "POST",
+    "path": "/tasks/2251799813756815/claim",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "commandAccepted": true,
+      "userTaskKey": "2251799813756815",
+      "assignee": "demo"
+    }
+  },
+  {
+    "capturedAt": "2026-12-06T10:18:25.291Z",
+    "action": "complete",
+    "method": "POST",
+    "path": "/tasks/2251799813756815/complete",
+    "httpStatus": 200,
+    "ok": true,
+    "body": {
+      "commandAccepted": true,
+      "userTaskKey": "2251799813756815"
+    }
+  }
+]

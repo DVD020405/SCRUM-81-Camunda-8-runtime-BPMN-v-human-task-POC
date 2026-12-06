@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_S1ST24" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="s1_st_24_human_task_poc" name="S1-ST-24 Human Task POC" isExecutable="true">
+    <bpmn:startEvent id="Start_1"><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="ReviewSampleException" name="Review Sample Exception">
+      <bpmn:extensionElements><zeebe:formDefinition formId="s1_st_24_review_sample_form" bindingType="deployment"/><zeebe:userTask/></bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_1"><bpmn:incoming>Flow_2</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_1" targetRef="ReviewSampleException"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="ReviewSampleException" targetRef="End_1"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1"><bpmndi:BPMNPlane id="Plane_1" bpmnElement="s1_st_24_human_task_poc">
+    <bpmndi:BPMNShape id="Start_di" bpmnElement="Start_1"><dc:Bounds x="150" y="142" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Task_di" bpmnElement="ReviewSampleException"><dc:Bounds x="260" y="120" width="180" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="End_di" bpmnElement="End_1"><dc:Bounds x="520" y="142" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="186" y="160"/><di:waypoint x="260" y="160"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="440" y="160"/><di:waypoint x="520" y="160"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

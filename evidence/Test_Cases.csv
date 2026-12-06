@@ -1,0 +1,12 @@
+ID,Acceptance criterion,Action,Expected result,Actual result,Status,Evidence,Tester,Date,QA review
+TC01,AC01,Inspect compose images and topology,Approved explicit image tag and matching gatewayVersion,,Not Run,E01,,,
+TC02,AC01,Start approved runtime and inspect docker compose ps,Runtime healthy,,Not Run,E02,,,
+TC03,AC02,Deploy BPMN and form,Deployment response includes process and form,,Not Run,E03,,,
+TC04,AC02,Start process,Process instance key returned,,Not Run,E04,,,
+TC05,AC03,Open Operate before completion,Active instance waiting at Review Sample Exception,,Not Run,E05,,,
+TC06,AC03,Open Tasklist before claim,Task visible and unassigned,,Not Run,E06,,,
+TC07,AC03,Claim task in Tasklist,Assignee equals DEV user,,Not Run,E07,,,
+TC08,AC04,Complete task with synthetic values,Task completion accepted,,Not Run,E08,,,
+TC09,AC04,Open Operate after completion,Same instance completed,,Not Run,E09,,,
+TC10,AC04,Inspect variables,reviewCompleted true for optional form test,,Not Run,E10,,,
+TC11,DoD,Record blockers and reviewer status,Limits documented with no self-declared PASS,,Not Run,docs/POC_Report.md,,,

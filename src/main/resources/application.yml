@@ -1,0 +1,13 @@
+server:
+  address: 127.0.0.1
+  port: ${POC_PORT:8091}
+spring:
+  application:
+    name: s1-st-24-camunda-java-poc
+poc:
+  camunda:
+    base-url: ${CAMUNDA_BASE_URL:http://localhost:8088/v2}
+    username: ${CAMUNDA_USERNAME:demo}
+    password: ${CAMUNDA_PASSWORD:demo123456}
+    expected-version: ${CAMUNDA_EXPECTED_VERSION:8.8.47}
+    

@@ -1,0 +1,31 @@
+{
+  "components": [
+    {
+      "type": "textfield",
+      "id": "Field_exceptionId",
+      "key": "exceptionId",
+      "label": "Exception ID (synthetic)",
+      "readonly": true
+    },
+    {
+      "type": "textarea",
+      "id": "Field_note",
+      "key": "reviewNote",
+      "label": "Review Note (synthetic only)",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkbox",
+      "id": "Field_completed",
+      "key": "reviewCompleted",
+      "label": "Review Completed"
+    }
+  ],
+  "type": "default",
+  "id": "s1_st_24_review_sample_form",
+  "schemaVersion": 16,
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.8.0"
+}
