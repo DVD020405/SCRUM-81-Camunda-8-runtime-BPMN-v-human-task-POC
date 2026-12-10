@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS mock_results (
+    operation_id VARCHAR(100) PRIMARY KEY,
+    exception_id VARCHAR(100) NOT NULL,
+    result VARCHAR(100) NOT NULL CHECK (result = 'MOCK_PROCESSED'),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

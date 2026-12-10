@@ -1,0 +1,11 @@
+# Enabled only with the scrum82 Spring profile.
+server:
+  address: 127.0.0.1
+  port: 8091
+scrum82:
+  camunda-url: ${CAMUNDA_BASE_URL:http://127.0.0.1:8088/v2}
+  camunda-user: ${CAMUNDA_USERNAME:}
+  camunda-password: ${CAMUNDA_PASSWORD:}
+  db-url: jdbc:postgresql://127.0.0.1:5435/scrum82_poc?connectTimeout=5&socketTimeout=10
+  db-user: scrum82_user
+  db-password: ${SCRUM82_DB_PASSWORD}
